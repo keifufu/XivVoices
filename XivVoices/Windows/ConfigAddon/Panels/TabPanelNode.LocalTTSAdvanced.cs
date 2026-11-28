@@ -1,4 +1,6 @@
 using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace XivVoices.Windows;
 
@@ -40,7 +42,7 @@ public class LocalTTSAdvancedTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Force LocalTTS",
       TextTooltip = "Everything will be voiced by LocalTTS",
       Size = new Vector2(130.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSForced = value;
         _configuration.Save();
@@ -92,7 +94,7 @@ public class LocalTTSAdvancedTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Enable Remote Generation",
       Size = new Vector2(220.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSRemoteEnabled = value;
         _configuration.Save();
@@ -104,7 +106,7 @@ public class LocalTTSAdvancedTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Limit FPS during Generation",
       Size = new Vector2(230.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSRemoteFPSLimit = value;
         _configuration.Save();

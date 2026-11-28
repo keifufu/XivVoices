@@ -1,4 +1,5 @@
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace XivVoices.Windows;
 
@@ -45,7 +46,7 @@ public class DebugTabPanelNode(IServiceProvider _services) : TabPanelNode
     {
       String = "Debug Logging",
       Size = new Vector2(140.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.DebugLogging = value;
         _configuration.Save();
@@ -73,7 +74,7 @@ public class DebugTabPanelNode(IServiceProvider _services) : TabPanelNode
     {
       String = "LiveMode",
       Size = new Vector2(100.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LiveMode = value;
         _configuration.Save();
@@ -85,7 +86,7 @@ public class DebugTabPanelNode(IServiceProvider _services) : TabPanelNode
     {
       String = "WarnIgnoredSpeaker",
       Size = new Vector2(180.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.WarnIgnoredSpeaker = value;
         _configuration.Save();

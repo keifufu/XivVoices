@@ -1,8 +1,9 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes.ComponentNode;
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes.Simplified;
-using KamiToolKit.Timelines;
+using KamiToolKit.Core.Primitives.ComponentNode;
+using KamiToolKit.Services.Timelines;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Simplified;
 using Lumina.Text.ReadOnly;
 
 // TabBarRadioButtonNode, but with hover feedback
@@ -74,7 +75,7 @@ public unsafe class StatelessTabBarRadioButtonNode : ComponentNode<AtkComponentR
   public ReadOnlySeString StringValue
   {
     get => LabelNode.String;
-    set => Component->SetText(value);
+    set => LabelNode.String = value;
   }
 
   public bool IsSelected

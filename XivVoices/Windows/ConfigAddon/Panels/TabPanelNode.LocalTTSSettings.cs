@@ -1,9 +1,11 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Primitives.NodeBase;
 using KamiToolKit.Nodes;
-
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 using LocalTTSOverride = (string speaker, (string voice, int pitch) options);
 
 namespace XivVoices.Windows;
@@ -260,7 +262,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Randomize Voices",
       Size = new Vector2(160.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSVoiceRandomization = value;
         _configuration.Save();
@@ -272,7 +274,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Randomize Pitch",
       Size = new Vector2(150.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSPitchRandomization = value;
         _configuration.Save();
@@ -529,7 +531,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Enable Chat Channel Voices",
       Size = new Vector2(230.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _chatChannelVoicesApplyNode.IsEnabled = true;
         foreach (KeyValuePair<XivChatType, (StringDropDownNode maleNode, StringDropDownNode femaleNode)> kvp in _chatChannelVoicesNodes)
@@ -542,7 +544,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       }
     };
     chatChannelVoicesContainerNode.ContentNode.AddNode(_chatChannelVoicesEnabledNode);
-    chatChannelVoicesContainerNode.ContentNode.AddDummy(4.0f);
+    chatChannelVoicesContainerNode.ContentNode.AddNode(new ResNode() { Height = 4.0f });
 
     foreach (XivChatType chatType in chatTypes)
     {
@@ -551,22 +553,24 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
         Size = new Vector2(310.0f, 4.0f),
       });
 
-      chatChannelVoicesContainerNode.ContentNode.AddDummy(4.0f);
+      chatChannelVoicesContainerNode.ContentNode.AddNode(new ResNode() { Height = 4.0f });
       chatChannelVoicesContainerNode.ContentNode.AddNode(new LabelTextNode
       {
         String = " " + chatType.ToString(),
         Height = 18.0f,
         FontSize = 14,
       });
-      chatChannelVoicesContainerNode.ContentNode.AddDummy(2.0f);
+      chatChannelVoicesContainerNode.ContentNode.AddNode(new ResNode() { Height = 2.0f });
 
       StringDropDownNode maleNode = new()
       {
+        LayoutFill = LayoutFill.Disabled,
         Size = new Vector2(150.0f, 24.0f),
       };
 
       StringDropDownNode femaleNode = new()
       {
+        LayoutFill = LayoutFill.Disabled,
         Size = new Vector2(150.0f, 24.0f),
       };
 
@@ -579,13 +583,13 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
         ]
       });
 
-      chatChannelVoicesContainerNode.ContentNode.AddDummy(4.0f);
+      chatChannelVoicesContainerNode.ContentNode.AddNode(new ResNode() { Height = 4.0f });
 
       _chatChannelVoicesNodes.Add(chatType, (maleNode, femaleNode));
     }
 
-    chatChannelVoicesContainerNode.ContentNode.RecalculateLayout();
-    chatChannelVoicesContainerNode.RecalculateSizes();
+    chatChannelVoicesContainerNode.ContentNode.UpdateLayout();
+    chatChannelVoicesContainerNode.UpdateLayout();
     foreach (NodeBase node in chatChannelVoicesContainerNode.ContentNode.Nodes)
     {
       if (node is not HorizontalLineNode)
@@ -830,7 +834,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
         previewNode.IsVisible = true;
         checkboxNode.String = voice;
         checkboxNode.IsChecked = !_configuration.LocalTTSDisallowedVoices.Contains(voice);
-        checkboxNode.OnClick = (_) => _allowedVoicesApplyNode.IsEnabled = true;
+        checkboxNode.OnChecked = (_) => _allowedVoicesApplyNode.IsEnabled = true;
         checkboxNode.Y = _allowedVoicesContainerNode.ContentNode.Height;
         checkboxNode.X = 8.0f;
         previewNode.Y = _allowedVoicesContainerNode.ContentNode.Height - 2.0f;
@@ -859,7 +863,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
         previewNode.IsVisible = true;
         checkboxNode.String = voice;
         checkboxNode.IsChecked = !_configuration.LocalTTSDisallowedVoices.Contains(voice);
-        checkboxNode.OnClick = (_) => _allowedVoicesApplyNode.IsEnabled = true;
+        checkboxNode.OnChecked = (_) => _allowedVoicesApplyNode.IsEnabled = true;
         checkboxNode.Y = _allowedVoicesContainerNode.ContentNode.Height;
         checkboxNode.X = 150.0f;
         previewNode.Y = _allowedVoicesContainerNode.ContentNode.Height - 2.0f;
@@ -871,7 +875,7 @@ public class LocalTTSSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       if (prevContentHeight > _allowedVoicesContainerNode.ContentNode.Height)
         _allowedVoicesContainerNode.ContentNode.Height = prevContentHeight;
 
-      _allowedVoicesContainerNode.RecalculateSizes();
+      _allowedVoicesContainerNode.UpdateLayout();
     });
   }
 

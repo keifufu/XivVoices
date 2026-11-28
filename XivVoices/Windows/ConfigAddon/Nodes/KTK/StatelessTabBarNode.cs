@@ -1,5 +1,6 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Timelines;
+using KamiToolKit.UI.Nodes;
 using Lumina.Text.ReadOnly;
 
 // TabBarNode, but stateless and using StatelessTabBarRadioButtonNode

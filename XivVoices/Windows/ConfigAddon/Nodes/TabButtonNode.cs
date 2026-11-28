@@ -1,6 +1,6 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Nodes;
-using KamiToolKit.Timelines;
+using KamiToolKit.Services.Timelines;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace XivVoices.Windows;
 
@@ -15,8 +15,8 @@ public class TabButtonNode : ButtonBase
   {
     _iconNode = new IconNode
     {
-      Size = new(44),
-      Position = new(100),
+      Size = new(44.0f),
+      Position = new(100.0f),
     };
     _iconNode.IconExtras.IsVisible = true;
     _iconNode.AttachNode(this);

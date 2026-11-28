@@ -1,4 +1,6 @@
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace XivVoices.Windows;
 
@@ -46,7 +48,7 @@ public class AudioHistoryTabPanelNode(IServiceProvider _services) : TabPanelNode
     {
       String = "Enable Automatic Reports",
       Size = new Vector2(220.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.EnableAutomaticReports = value;
         _configuration.Save();
@@ -58,7 +60,7 @@ public class AudioHistoryTabPanelNode(IServiceProvider _services) : TabPanelNode
     {
       String = "Print reported messages to chat",
       Size = new Vector2(260.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LogReportsToChat = value;
         _configuration.Save();
@@ -71,7 +73,7 @@ public class AudioHistoryTabPanelNode(IServiceProvider _services) : TabPanelNode
       String = "Print extra dialogue to chat",
       TextTooltip = "Prints dialogue the game doesn't normally display, such as Bubbles or Battle Talk, to the NPC Dialogue channel.",
       Size = new Vector2(260.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.PrintExtraDialogue = value;
         _configuration.Save();
@@ -94,8 +96,8 @@ public class AudioHistoryTabPanelNode(IServiceProvider _services) : TabPanelNode
     _audioLogsNode = new()
     {
       AutoResetScroll = false,
-      OptionsList = [],
-      OnItemSelected = (itemData) =>
+      Options = [],
+      OnOptionSelected = (itemData) =>
       {
         _audioLogsNode.ClearSelection();
         if (_keyState[VirtualKey.SHIFT])
@@ -217,8 +219,8 @@ public class AudioHistoryTabPanelNode(IServiceProvider _services) : TabPanelNode
 
   public override void OnUpdate()
   {
-    _audioLogsNode.OptionsList = _playbackService.GetPlaybackHistory().ToList();
-    _noAudioLogsNode.IsVisible = _audioLogsNode.OptionsList.Count == 0;
+    _audioLogsNode.Options = _playbackService.GetPlaybackHistory().ToList();
+    _noAudioLogsNode.IsVisible = _audioLogsNode.Options.Count == 0;
   }
 
   public override void ConfigurationSaved()

@@ -1,6 +1,7 @@
-using KamiToolKit.Enums;
+using KamiToolKit.Core.Enums;
 using KamiToolKit.Nodes;
-
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 using LocalTTSLexicon = (string from, string to);
 
 namespace XivVoices.Windows;

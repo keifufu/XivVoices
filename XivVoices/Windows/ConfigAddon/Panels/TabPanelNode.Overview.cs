@@ -1,6 +1,8 @@
 using Dalamud.Interface.ImGuiNotification;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace XivVoices.Windows;
 
@@ -212,10 +214,10 @@ public class OverviewTabPanelNode(IServiceProvider _services) : TabPanelNode
       {
         String = version.Key,
         ItemSpacing = 2.0f,
-        OnToggle = _ =>
+        OnCollapseToggled = _ =>
         {
-          _changelogNode.ContentNode.RecalculateLayout();
-          _changelogNode.RecalculateSizes();
+          _changelogNode.ContentNode.UpdateLayout();
+          _changelogNode.UpdateLayout();
         },
       };
 
@@ -314,15 +316,25 @@ public class OverviewTabPanelNode(IServiceProvider _services) : TabPanelNode
     _changelogHeaderNode.Position = new Vector2((Width - _changelogHeaderNode.Size.X) / 2.0f, _actionButtonNode.Bounds.Bottom + 18.0f);
     _changelogNode.Position = new Vector2(0, _changelogHeaderNode.Bounds.Bottom);
     _changelogNode.Size = new Vector2(Width, Height - _changelogNode.Y);
-    _changelogNode.ContentNode.RecalculateLayout();
+    _changelogNode.ContentNode.UpdateLayout();
     for (int i = 0; i < _changelogNode.ContentNode.Nodes.Count; i++)
     {
       CollapsingHeaderNode node = (CollapsingHeaderNode)_changelogNode.ContentNode.Nodes[i];
       node.Width = _changelogNode.ContentNode.Width - 8.0f;
-      node.IsCollapsed = i != 0;
-      node.RecalculateLayout();
+      SetCollapsed(node, i != 0);
+      node.UpdateLayout();
     }
-    _changelogNode.ContentNode.RecalculateLayout();
+    _changelogNode.ContentNode.UpdateLayout();
+  }
+
+  // TODO: reflection fuckery until ktk is fixed
+  private void SetCollapsed(CollapsingHeaderNode node, bool collapsed)
+  {
+    PropertyInfo innerProperty = typeof(CollapsingHeaderNode).GetProperty("ToggleableHeaderNode", BindingFlags.Instance | BindingFlags.NonPublic)!;
+    object innerNode = innerProperty.GetValue(node)!;
+    PropertyInfo stateProperty = innerNode.GetType().GetProperty("IsCollapsed")!;
+    MethodInfo setter = stateProperty.GetSetMethod()!;
+    setter.Invoke(innerNode, [collapsed]);
   }
 
   private void OnDataDirectoryChanged()

@@ -1,4 +1,4 @@
-using KamiToolKit.Nodes.Simplified;
+using KamiToolKit.UI.Nodes.Simplified;
 
 namespace XivVoices.Windows;
 

@@ -1,10 +1,9 @@
-
 using Dalamud.Game.Addon.Events;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
-using KamiToolKit.Nodes.Simplified;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Simplified;
 
 namespace XivVoices.Windows;
 
@@ -116,7 +115,7 @@ public class ConfigOverlayNode : ResNode
 
   public void SetSize(Vector2 size)
   {
-    Size = new Vector2(size.X + 72.0f, size.Y + 38.0f);
+    Size = new Vector2(size.X + 72.0f, size.Y + 42.0f);
     PositionContentNode();
   }
 

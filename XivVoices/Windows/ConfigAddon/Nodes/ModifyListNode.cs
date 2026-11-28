@@ -1,7 +1,9 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Enums;
-using KamiToolKit.Interfaces;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Interfaces;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
 using Lumina.Text.ReadOnly;
 
 namespace XivVoices.Windows;
@@ -64,8 +66,8 @@ public class ModifyListNode<T, TU> : ResNode where T : struct where TU : ListIte
 
     _listNode = new ListNode<T, TU>
     {
-      OptionsList = [],
-      OnItemSelected = OnListItemSelected,
+      Options = [],
+      OnOptionSelected = OnListOptionSelected,
     };
     _listNode.AttachNode(this);
     _listNode.NoResultsTextNode.TextId = 0;
@@ -248,17 +250,17 @@ public class ModifyListNode<T, TU> : ResNode where T : struct where TU : ListIte
     {
       List<T> listCopy = result.ToList();
       listCopy.Sort(ItemComparer.Invoke);
-      _listNode.OptionsList = listCopy;
+      _listNode.Options = listCopy;
     }
     else
     {
-      _listNode.OptionsList = result.ToList();
+      _listNode.Options = result.ToList();
     }
 
     UpdateButtonStates();
   }
 
-  private void OnListItemSelected(T obj)
+  private void OnListOptionSelected(T obj)
   {
     SelectedOption = obj;
     SelectionChanged?.Invoke(SelectedOption);

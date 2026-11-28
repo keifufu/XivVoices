@@ -1,6 +1,6 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes.Simplified;
+using KamiToolKit.Core.Primitives.NativeAddon;
+using KamiToolKit.UI.Nodes.Simplified;
 
 namespace XivVoices.Windows;
 
@@ -61,7 +61,7 @@ public class ConfigAddon : NativeAddon
     {
       IconId = 54,
       Size = new Vector2(44.0f, 44.0f),
-      StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - ContentPadding.X - (48.0f * 1)),
+      StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - 4.0f - (48.0f * 1)),
       Index = 0,
       TextTooltip = "Support us on Patreon!",
       OnClick = () => Util.OpenLink("https://xivv.keifufu.dev/patreon"),
@@ -72,7 +72,7 @@ public class ConfigAddon : NativeAddon
     {
       IconId = 83,
       Size = new Vector2(44.0f, 44.0f),
-      StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - ContentPadding.X - (48.0f * 0)),
+      StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - 4.0f - (48.0f * 0)),
       Index = 0,
       TextTooltip = "Join us on Discord!",
       OnClick = () => Util.OpenLink("https://xivv.keifufu.dev/discord"),
@@ -87,7 +87,7 @@ public class ConfigAddon : NativeAddon
       TextureSize = new Vector2(8.0f, 28.0f),
       TopOffset = 8.0f,
       BottomOffset = 8.0f,
-      Position = new Vector2(60.0f, 34.0f),
+      Position = new Vector2(60.0f, 35.0f),
       Height = Size.Y - 46.0f,
       Width = 8.0f,
     };
@@ -107,6 +107,7 @@ public class ConfigAddon : NativeAddon
     SetTab(CurrentTab);
 
     _configuration.Saved += ConfigurationSaved;
+    ConfigurationSaved();
   }
 
   protected override unsafe void OnFinalize(AtkUnitBase* addon)
@@ -134,7 +135,7 @@ public class ConfigAddon : NativeAddon
       if (node.IsActive) node.ConfigurationSaved();
     }
 
-    Size = new Vector2(Size.X, 110 + ((_visibleTabButtons + 2) * 48.0f));
+    Size = new Vector2(Size.X, 110.0f + ((_visibleTabButtons + 2) * 48.0f));
     if (WindowNode?.Size != Size)
     {
       WindowNode?.Size = Size;
@@ -144,10 +145,10 @@ public class ConfigAddon : NativeAddon
 
   private void OnSizeChanged()
   {
-    _verticalSeparator.Height = Size.Y - 46;
-    _patreonButtonNode.StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - ContentPadding.X - (48.0f * 1));
+    _verticalSeparator.Height = Size.Y - 47.0f;
+    _patreonButtonNode.StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - 4.0f - (48.0f * 1));
     _patreonButtonNode.Index = 0;
-    _discordButtonNode.StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - ContentPadding.X - (48.0f * 0));
+    _discordButtonNode.StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - 4.0f - (48.0f * 0));
     _discordButtonNode.Index = 0;
 
     foreach (TabPanelNode node in _tabPanels)

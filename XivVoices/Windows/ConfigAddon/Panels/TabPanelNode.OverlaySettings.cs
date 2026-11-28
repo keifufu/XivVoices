@@ -1,5 +1,6 @@
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace XivVoices.Windows;
 
@@ -25,7 +26,7 @@ public class OverlaySettingsTabPanelNode(IServiceProvider _services) : TabPanelN
     {
       String = "Overlay Enabled",
       Size = new Vector2(150.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.OverlayOpen = value;
         _configuration.Save();
@@ -37,7 +38,7 @@ public class OverlaySettingsTabPanelNode(IServiceProvider _services) : TabPanelN
     {
       String = "Hide while in duty",
       Size = new Vector2(160.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.OverlayHideInDuty = value;
         _configuration.Save();
@@ -49,7 +50,7 @@ public class OverlaySettingsTabPanelNode(IServiceProvider _services) : TabPanelN
     {
       String = "Hide while in combat",
       Size = new Vector2(180.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.OverlayHideInCombat = value;
         _configuration.Save();
@@ -61,7 +62,7 @@ public class OverlaySettingsTabPanelNode(IServiceProvider _services) : TabPanelN
     {
       String = "Hide while muted",
       Size = new Vector2(160.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.OverlayHideWhenMuted = value;
         _configuration.Save();
@@ -77,7 +78,7 @@ public class OverlaySettingsTabPanelNode(IServiceProvider _services) : TabPanelN
     {
       String = "Show border",
       Size = new Vector2(120.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.OverlayBorder = value;
         _configuration.Save();
@@ -89,7 +90,7 @@ public class OverlaySettingsTabPanelNode(IServiceProvider _services) : TabPanelN
     {
       Range = 50..200,
       Size = new Vector2(220.0f, 16.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.OverlayScale != value)
         {

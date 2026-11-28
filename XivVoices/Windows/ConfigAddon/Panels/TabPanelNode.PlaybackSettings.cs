@@ -1,5 +1,6 @@
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 using Lumina.Extensions;
 
 namespace XivVoices.Windows;
@@ -53,7 +54,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Mute Enabled",
       Size = new Vector2(130.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.MuteEnabled = value;
         _configuration.Save();
@@ -75,7 +76,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       Not applied if the game is muted because its window is inactive, see "Unfocused Window Behavior" below.
       """,
       Size = new Vector2(290.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.RespectFFXIVMasterVolumeToggle = value;
         _configuration.Save();
@@ -187,7 +188,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Increase Volume Limits",
       Size = new Vector2(185.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.IncreaseVolumeLimits = value;
         _configuration.Save();
@@ -199,7 +200,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       Range = _configuration.IncreaseVolumeLimits ? 1..200 : 1..100,
       Size = new Vector2(220.0f, 16.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.Volume != value)
         {
@@ -222,7 +223,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       Range = 50..200,
       Size = new Vector2(220.0f, 16.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.Speed != value)
         {
@@ -245,7 +246,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       Range = _configuration.IncreaseVolumeLimits ? 1..200 : 1..100,
       Size = new Vector2(220.0f, 16.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.LocalTTSVolume != value)
         {
@@ -268,7 +269,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       Range = 50..200,
       Size = new Vector2(220.0f, 16.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.LocalTTSSpeed != value)
         {
@@ -295,7 +296,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Directional Audio (Chat)",
       Size = new Vector2(200.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.DirectionalAudioForChat = value;
         _configuration.Save();
@@ -307,7 +308,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Directional Audio (Bubbles)",
       Size = new Vector2(230.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.DirectionalAudioForAddonMiniTalk = value;
         _configuration.Save();
@@ -319,7 +320,7 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       Range = 1..100,
       Size = new Vector2(220.0f, 16.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.MaximumPan != value)
         {

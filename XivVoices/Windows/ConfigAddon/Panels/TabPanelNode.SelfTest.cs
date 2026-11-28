@@ -1,7 +1,8 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace XivVoices.Windows;
 
@@ -66,7 +67,7 @@ public class SelfTestTabPanelNode(IServiceProvider _services) : TabPanelNode
     _logNode = new()
     {
       Position = new Vector2(0.0f, (20.0f * _stepNodes.Count) + 50.0f),
-      Flags = TextInputFlags.MultiLine | TextInputFlags.WordWrap,
+      TextInputFlags = TextInputFlags.MultiLine | TextInputFlags.WordWrap,
     };
     _logNode.CurrentTextNode.TextFlags |= TextFlags.MultiLine;
     _logNode.CurrentTextNode.LineSpacing = 14;

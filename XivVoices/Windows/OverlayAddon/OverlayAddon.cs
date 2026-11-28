@@ -1,9 +1,12 @@
 using Dalamud.Game.Addon.Events;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Classes;
-using KamiToolKit.Enums;
-using KamiToolKit.Nodes;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Events;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Layout;
+using KamiToolKit.UI.Overlays.UiOverlay;
 
 namespace XivVoices.Windows;
 
@@ -261,7 +264,7 @@ public unsafe class XivvOverlayNode : OverlayNode
       IsEnabled = !_configuration.MuteEnabled,
       Size = new Vector2(150.0f, 16.0f),
       Position = new Vector2(225.0f, 56.0f),
-      OnValueChanged = (value) =>
+      OnValueUpdate = (value) =>
       {
         if (_configuration.Volume != value)
         {

@@ -1,6 +1,7 @@
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Classes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.UI;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.ComponentNode;
 
 namespace XivVoices.Windows;
 
@@ -62,7 +63,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Chat Messages Enabled",
       Size = new Vector2(190.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatEnabled = value;
         _configuration.Save();
@@ -75,7 +76,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Say",
       Size = new Vector2(110.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatSayEnabled = value;
         _configuration.Save();
@@ -88,7 +89,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Alliance",
       Size = new Vector2(130.0f, 20.0f),
       X = 200.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatAllianceEnabled = value;
         _configuration.Save();
@@ -101,7 +102,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Tell",
       Size = new Vector2(110.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatTellEnabled = value;
         _configuration.Save();
@@ -114,7 +115,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Free Company",
       Size = new Vector2(130.0f, 20.0f),
       X = 200.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatFreeCompanyEnabled = value;
         _configuration.Save();
@@ -127,7 +128,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Party",
       Size = new Vector2(110.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatPartyEnabled = value;
         _configuration.Save();
@@ -140,7 +141,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Linkshell",
       Size = new Vector2(130.0f, 20.0f),
       X = 200.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatLinkshellEnabled = value;
         _configuration.Save();
@@ -153,7 +154,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Shout / Yell",
       Size = new Vector2(110.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatShoutYellEnabled = value;
         _configuration.Save();
@@ -166,7 +167,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Emotes",
       Size = new Vector2(130.0f, 20.0f),
       X = 200.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ChatEmotesEnabled = value;
         _configuration.Save();
@@ -178,7 +179,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Queue Chat Messages",
       Size = new Vector2(190.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.QueueChatMessages = value;
         _configuration.Save();
@@ -190,7 +191,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Add \"<Player> says\" to Chat Messages",
       Size = new Vector2(310.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSPlayerSays = value;
         _configuration.Save();
@@ -203,7 +204,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Ignore Chat Messages during Cutscenes",
       TextTooltip = "Chat Messages will be entirely ignored during cutscenes. They will not be re-played once the cutscene ends.",
       Size = new Vector2(300.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSIgnoreChatDuringCutscenes = value;
         _configuration.Save();
@@ -215,7 +216,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Ignore your own Chat Messages",
       Size = new Vector2(260.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LocalTTSDisableLocalPlayerChat = value;
         _configuration.Save();
@@ -249,7 +250,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Queue Dialogue",
       TextTooltip = "Queues regular dialogue so it won't get skipped when you click away.",
       Size = new Vector2(150.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.QueueDialogue = value;
         _configuration.Save();
@@ -269,7 +270,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Enabled",
       Size = new Vector2(90.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonTalkEnabled = value;
         _configuration.Save();
@@ -282,7 +283,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Local TTS",
       Size = new Vector2(60.0f, 20.0f),
       X = 145.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonTalkTTSEnabled = value;
         _configuration.Save();
@@ -295,7 +296,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Narrator",
       Size = new Vector2(90.0f, 20.0f),
       X = 260.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonTalkNarratorEnabled = value;
         _configuration.Save();
@@ -315,7 +316,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Enabled",
       Size = new Vector2(90.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonBattleTalkEnabled = value;
         _configuration.Save();
@@ -328,7 +329,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Local TTS",
       Size = new Vector2(60.0f, 20.0f),
       X = 145.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonBattleTalkTTSEnabled = value;
         _configuration.Save();
@@ -341,7 +342,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Narrator",
       Size = new Vector2(90.0f, 20.0f),
       X = 260.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonBattleTalkNarratorEnabled = value;
         _configuration.Save();
@@ -361,7 +362,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Enabled",
       Size = new Vector2(90.0f, 20.0f),
       X = ConfigSectionNode.Indent,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonMiniTalkEnabled = value;
         _configuration.Save();
@@ -374,7 +375,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Local TTS",
       Size = new Vector2(60.0f, 20.0f),
       X = 145.0f,
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AddonMiniTalkTTSEnabled = value;
         _configuration.Save();
@@ -397,7 +398,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       Might not work in certain cutscenes.
       """,
       Size = new Vector2(90.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.LipSyncEnabled = value;
         _configuration.Save();
@@ -414,7 +415,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       The spinner in the bottom-right of the dialogue box shows the auto-advance status.
       """,
       Size = new Vector2(130.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AutoAdvanceEnabled = value;
         _configuration.Save();
@@ -427,7 +428,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Fast-Forward",
       TextTooltip = "Dialogue boxes will be skipped immediately, useful if used in combination with \"Queue Dialogue\". Will not take effect if muted.",
       Size = new Vector2(120.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.FastForward = value;
         _configuration.Save();
@@ -440,7 +441,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Always Fast-Forward",
       TextTooltip = "Fast-Forward will work even while muted.",
       Size = new Vector2(180.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.AlwaysFastForward = value;
         _configuration.Save();
@@ -452,7 +453,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Retainers Enabled",
       Size = new Vector2(160.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.RetainersEnabled = value;
         _configuration.Save();
@@ -469,7 +470,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       You can change your voice via overrides in the Local TTS Settings.
       """,
       Size = new Vector2(180.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.VoicePlayerChoices = value;
         _configuration.Save();
@@ -481,7 +482,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     {
       String = "Replace Voiced ARR Cutscenes",
       Size = new Vector2(250.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.ReplaceVoicedARRCutscenes = value;
         _configuration.Save();
@@ -494,7 +495,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
       String = "Prevent Accidental Dialogue Advance",
       TextTooltip = "Prevents advancing dialogue when left-clicking unless hovering over the actual dialogue box. (Disabled while plugin is muted)",
       Size = new Vector2(300.0f, 20.0f),
-      OnClick = (value) =>
+      OnChecked = (value) =>
       {
         _configuration.PreventAccidentalDialogueAdvance = value;
         _configuration.Save();
