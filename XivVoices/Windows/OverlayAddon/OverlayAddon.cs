@@ -4,7 +4,7 @@ using KamiToolKit.Core.Enums;
 using KamiToolKit.UI;
 using KamiToolKit.UI.Events;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using KamiToolKit.UI.Overlays.UiOverlay;
 

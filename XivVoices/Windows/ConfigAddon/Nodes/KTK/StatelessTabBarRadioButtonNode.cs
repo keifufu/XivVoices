@@ -1,5 +1,5 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.ComponentNode;
+using KamiToolKit.Core.Primitives;
 using KamiToolKit.Services.Timelines;
 using KamiToolKit.UI;
 using KamiToolKit.UI.Nodes;

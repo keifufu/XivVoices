@@ -1,6 +1,6 @@
 using Dalamud.Game.Addon.Events;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Primitives.NodeBase;
+using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Simplified;

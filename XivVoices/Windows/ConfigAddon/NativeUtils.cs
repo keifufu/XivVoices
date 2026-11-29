@@ -1,6 +1,6 @@
 using KamiToolKit.Core.Enums;
 using KamiToolKit.UI;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace XivVoices.Windows;
 

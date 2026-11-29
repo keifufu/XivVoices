@@ -1,7 +1,7 @@
 using Dalamud.Interface.ImGuiNotification;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.ComponentNode;
+using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 
 namespace XivVoices.Windows;
@@ -321,20 +321,10 @@ public class OverviewTabPanelNode(IServiceProvider _services) : TabPanelNode
     {
       CollapsingHeaderNode node = (CollapsingHeaderNode)_changelogNode.ContentNode.Nodes[i];
       node.Width = _changelogNode.ContentNode.Width - 8.0f;
-      SetCollapsed(node, i != 0);
+      node.SetCollapsed(i != 0, false);
       node.UpdateLayout();
     }
     _changelogNode.ContentNode.UpdateLayout();
-  }
-
-  // TODO: reflection fuckery until ktk is fixed
-  private void SetCollapsed(CollapsingHeaderNode node, bool collapsed)
-  {
-    PropertyInfo innerProperty = typeof(CollapsingHeaderNode).GetProperty("ToggleableHeaderNode", BindingFlags.Instance | BindingFlags.NonPublic)!;
-    object innerNode = innerProperty.GetValue(node)!;
-    PropertyInfo stateProperty = innerNode.GetType().GetProperty("IsCollapsed")!;
-    MethodInfo setter = stateProperty.GetSetMethod()!;
-    setter.Invoke(innerNode, [collapsed]);
   }
 
   private void OnDataDirectoryChanged()
