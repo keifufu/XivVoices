@@ -44,7 +44,7 @@ public partial class DataService
     {
       CookieContainer = _cookieContainer
     };
-    HttpClient = new(handler);
+    HttpClient = new(handler) { Timeout = TimeSpan.FromSeconds(600) };
   }
 
   private void AuthStop()
