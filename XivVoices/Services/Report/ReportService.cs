@@ -173,7 +173,7 @@ public class ReportService(
       return false;
     }
 
-    List<string> invalidPlugins = ["Echoglossian", "ARealmRepopulated", "AQuestReborn"];
+    List<string> invalidPlugins = ["Echoglossian", "ARealmRepopulated", "AQuestReborn", "PrefPro"];
     List<string> loadedPlugins = [];
     foreach (string invalidPlugin in invalidPlugins)
     {

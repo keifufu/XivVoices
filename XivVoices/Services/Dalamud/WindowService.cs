@@ -32,7 +32,7 @@ public class WindowService(
     if (_dataService.DataDirectory == null) OnOpenConfigWindow(this, ConfigTab.Overview);
 
 #if DEBUG
-    OpenTab(ConfigTab.LocalTTSAdvanced);
+    OpenTab(ConfigTab.PlaybackSettings);
 #endif
 
     return _logger.ServiceLifecycle();

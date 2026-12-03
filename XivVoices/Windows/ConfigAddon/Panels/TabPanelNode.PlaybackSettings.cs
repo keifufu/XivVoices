@@ -391,6 +391,9 @@ public class PlaybackSettingsTabPanelNode(IServiceProvider _services) : TabPanel
     _playbackService.OnOutputDeviceChanged += OnOutputDeviceChanged;
   }
 
+  public override void SetFocus()
+    => _muteEnabledNode.SetFocus();
+
   protected override void Dispose(bool isNativeDestructor)
   {
     if (IsDisposed) return;

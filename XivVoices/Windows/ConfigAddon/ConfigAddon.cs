@@ -1,3 +1,4 @@
+using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI.Nodes.Simplified;
@@ -41,6 +42,9 @@ public class ConfigAddon : NativeAddon
       (uint iconId, string tooltip, bool enabled, bool visible) = GetTabDetail(tab);
       TabButtonNode node = new()
       {
+        NavIndex = (byte)(_visibleTabButtons + 1),
+        NavUp = (byte)_visibleTabButtons,
+        NavDown = (byte)(_visibleTabButtons + 2),
         IconId = iconId,
         Size = new Vector2(44.0f, 44.0f),
         StartPosition = new Vector2(ContentStartPosition.X, ContentStartPosition.Y),
@@ -59,6 +63,9 @@ public class ConfigAddon : NativeAddon
 
     _patreonButtonNode = new()
     {
+      NavIndex = (byte)(_visibleTabButtons + 1),
+      NavUp = (byte)_visibleTabButtons,
+      NavDown = (byte)(_visibleTabButtons + 2),
       IconId = 54,
       Size = new Vector2(44.0f, 44.0f),
       StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - 4.0f - (48.0f * 1)),
@@ -70,6 +77,9 @@ public class ConfigAddon : NativeAddon
 
     _discordButtonNode = new()
     {
+      NavIndex = (byte)(_visibleTabButtons + 1),
+      NavUp = (byte)_visibleTabButtons,
+      NavDown = (byte)(_visibleTabButtons + 2),
       IconId = 83,
       Size = new Vector2(44.0f, 44.0f),
       StartPosition = new Vector2(ContentStartPosition.X, ContentSize.Y - 4.0f - (48.0f * 0)),
@@ -105,6 +115,7 @@ public class ConfigAddon : NativeAddon
     AddTabPanel<SelfTestTabPanelNode>();
 
     SetTab(CurrentTab);
+    _tabButtons.First(t => t.IsActive).SetFocus();
 
     _configuration.Saved += ConfigurationSaved;
     ConfigurationSaved();
@@ -116,6 +127,7 @@ public class ConfigAddon : NativeAddon
     _visibleTabButtons = 0;
     _tabButtons.Clear();
     _tabPanels.Clear();
+    _lastTab = null;
     base.OnFinalize(addon);
   }
 
@@ -127,8 +139,18 @@ public class ConfigAddon : NativeAddon
       node.IsVisible = GetTabDetail(node.Tab).visible;
       node.IsEnabled = GetTabDetail(node.Tab).enabled;
       node.Index = _visibleTabButtons;
+      node.NavIndex = (byte)(_visibleTabButtons + 1);
+      node.NavUp = (byte)_visibleTabButtons;
+      node.NavDown = (byte)(_visibleTabButtons + 2);
       if (node.IsVisible) _visibleTabButtons++;
     }
+
+    _patreonButtonNode.NavIndex = (byte)(_visibleTabButtons + 1);
+    _patreonButtonNode.NavUp = (byte)_visibleTabButtons;
+    _patreonButtonNode.NavDown = (byte)(_visibleTabButtons + 2);
+    _discordButtonNode.NavIndex = (byte)(_visibleTabButtons + 2);
+    _discordButtonNode.NavUp = (byte)(_visibleTabButtons + 1);
+    _discordButtonNode.NavDown = (byte)(_visibleTabButtons + 3);
 
     foreach (TabPanelNode node in _tabPanels)
     {
@@ -174,7 +196,7 @@ public class ConfigAddon : NativeAddon
     }
   }
 
-  private void AddTabPanel<T>() where T : TabPanelNode
+  private unsafe void AddTabPanel<T>() where T : TabPanelNode
   {
     T node = (T)Activator.CreateInstance(typeof(T), _services)!;
     node.Size = new Vector2(ContentSize.X - 60.0f, ContentSize.Y);
@@ -182,6 +204,16 @@ public class ConfigAddon : NativeAddon
     node.SetTab = SetTab;
     node.AttachNode(this);
     _tabPanels.Add(node);
+
+    node.AddEvent(AtkEventType.InputReceived, (thisPtr, eventType, eventParam, atkEvent, atkEventData) =>
+    {
+      if (node.IsFocused && atkEventData->InputData.InputId == (int)InputId.CANCEL)
+      {
+        atkEvent->SetEventIsHandled(true);
+        node.IsFocused = false;
+        _tabButtons.First(t => t.IsActive).SetFocus();
+      }
+    });
   }
 
   private (uint iconId, string tooltip, bool enabled, bool visible) GetTabDetail(ConfigTab tab)
@@ -201,6 +233,7 @@ public class ConfigAddon : NativeAddon
     };
   }
 
+  private ConfigTab? _lastTab;
   public void SetTab(ConfigTab tab)
   {
     CurrentTab = tab;
@@ -208,7 +241,15 @@ public class ConfigAddon : NativeAddon
       node.IsActive = node.Tab == tab || ((tab == ConfigTab.LocalTTSLexicon || tab == ConfigTab.LocalTTSAdvanced) && node.Tab == ConfigTab.LocalTTSSettings);
 
     foreach (TabPanelNode node in _tabPanels)
+    {
       node.IsActive = node.Tab == tab;
+      if (node.IsActive && _lastTab == tab)
+      {
+        node.IsFocused = true;
+        node.SetFocus();
+      }
+      if (node.IsActive) _lastTab = tab;
+    }
   }
 
   private int _debugModeClickCount;
