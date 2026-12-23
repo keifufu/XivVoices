@@ -25,9 +25,9 @@
       },
       "KamiToolKit": {
         "type": "Direct",
-        "requested": "[3.0.28, )",
-        "resolved": "3.0.28",
-        "contentHash": "FNissrrkAemW1HXPrTB5A4MXDcyu0Rq4pzJAee3gJZb6mcLjbb23TceQqy7yD/SHCJApRbDZjZ8rEVnuejQjcQ=="
+        "requested": "[3.0.75, )",
+        "resolved": "3.0.75",
+        "contentHash": "zQlD8K8U3DTuUUPMsowJlvNxYhhwxs4JIU6bEfN9/UVTIH2A6/n14tJb0tW6sgZrdZOl0XO3oKDD35h+zoVyrg=="
       },
       "KokoroSharp": {
         "type": "Direct",

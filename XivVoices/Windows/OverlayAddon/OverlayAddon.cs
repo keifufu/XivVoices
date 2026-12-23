@@ -69,6 +69,7 @@ public class OverlayAddon(
         Position = _configuration.OverlayPosition,
       };
       _overlayController?.AddNode(_xivvOverlayNode);
+      _ = _overlayController?.EnableAsync();
     }
   });
 

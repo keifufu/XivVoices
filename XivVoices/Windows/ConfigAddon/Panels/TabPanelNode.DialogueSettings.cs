@@ -2,6 +2,7 @@ using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
+using KamiToolKit.UI.Nodes.Layout;
 
 namespace XivVoices.Windows;
 
@@ -38,7 +39,7 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
   private CheckboxNode _addonMiniTalkTTSEnabledNode = null!;
 
   private ConfigSectionNode _otherSettingsSectionNode = null!;
-  private ScrollingNode<ResNode> _otherSettingsContainerNode = null!;
+  private ScrollingNode<VerticalListNode> _otherSettingsContainerNode = null!;
   private CheckboxNode _lipSyncNode = null!;
   private CheckboxNode _autoAdvanceEnabledNode = null!;
   private CheckboxNode _fastForwardNode = null!;
@@ -387,7 +388,12 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
 
     _otherSettingsSectionNode = new("Other Settings", dialogueSettingsSectionNode);
 
-    _otherSettingsContainerNode = new();
+    _otherSettingsContainerNode = new()
+    {
+      ContentNode = {
+        FitContents = true,
+      },
+    };
     _otherSettingsSectionNode.AttachNode(_otherSettingsContainerNode);
 
     _lipSyncNode = new()
@@ -508,9 +514,9 @@ public class DialogueSettingsTabPanelNode(IServiceProvider _services) : TabPanel
 
   private void AttachOtherSettingsNode(NodeBase node)
   {
-    node.Y = _otherSettingsContainerNode.ContentNode.Height;
-    node.AttachNode(_otherSettingsContainerNode.ContentNode);
-    _otherSettingsContainerNode.ContentNode.Height = node.Y + node.Height;
+    _otherSettingsContainerNode.ContentNode.AddNode(node);
+    _otherSettingsContainerNode.ContentNode.UpdateLayout();
+    _otherSettingsContainerNode.UpdateLayout();
   }
 
   protected override void OnSizeChanged()

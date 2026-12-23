@@ -31,6 +31,7 @@ public class ConfigAddon : NativeAddon
     InternalName = "XivVoicesConfiguration";
     Title = "XivVoices Configuration";
     Size = new(450.0f, 600.0f);
+    CloseOnZoneTransition = false;
     RespectCloseAll = false;
     Subtitle = "";
   }
