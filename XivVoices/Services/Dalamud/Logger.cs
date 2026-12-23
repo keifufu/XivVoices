@@ -10,7 +10,13 @@ public interface ILogger : IHostedService
 
   void SetConfiguration(Configuration configuration);
 
-  void DalamudToast(NotificationType type, string title, string text, int durationSeconds = 5);
+  void DalamudToast(
+    NotificationType type,
+    string title,
+    string text,
+    int durationSeconds = 5,
+    string? actionText = null,
+    System.Action? action = null);
 
   void Chat(
     string uncolored = "",
@@ -87,16 +93,32 @@ public class Logger(
       AddLogHistory($"Uncaught Exception: {args.Exception}");
   }
 
-  public void DalamudToast(NotificationType type, string title, string text, int durationSeconds = 5)
+  public void DalamudToast(
+    NotificationType type,
+    string title,
+    string text,
+    int durationSeconds = 5,
+    string? actionText = null,
+    System.Action? action = null)
   {
-    _notificationManager.AddNotification(new()
+    IActiveNotification notification = _notificationManager.AddNotification(new()
     {
       Content = text,
       Title = title,
       Type = type,
       Minimized = false,
-      InitialDuration = TimeSpan.FromSeconds(durationSeconds)
+      InitialDuration = TimeSpan.FromSeconds(durationSeconds),
     });
+
+    if (action != null && actionText != null)
+    {
+      notification.DrawActions += _ =>
+      {
+        ImGuiHelpers.ScaledDummy(2.0f);
+        using (ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(8.0f * ImGuiHelpers.GlobalScale, 6.0f * ImGuiHelpers.GlobalScale)))
+          if (ImGui.Button(actionText)) action();
+      };
+    }
   }
 
   public void Chat(

@@ -101,6 +101,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         // The order of these matters, somewhat.
         collection.AddHostedService(sp => sp.GetRequiredService<ILogger>());
         collection.AddHostedService(sp => sp.GetRequiredService<IDataService>());
+        // ClientStateService Wants DataService events that fire early.
+        collection.AddHostedService(sp => sp.GetRequiredService<IClientStateService>());
         collection.AddHostedService(sp => sp.GetRequiredService<ISoundFilter>());
         collection.AddHostedService(sp => sp.GetRequiredService<IWindowService>());
         collection.AddHostedService(sp => sp.GetRequiredService<IReportService>());
@@ -108,7 +110,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
         collection.AddHostedService(sp => sp.GetRequiredService<ILocalTTSService>());
         collection.AddHostedService(sp => sp.GetRequiredService<IPlaybackService>());
         collection.AddHostedService(sp => sp.GetRequiredService<IMessageDispatcher>());
-        collection.AddHostedService(sp => sp.GetRequiredService<IClientStateService>());
         collection.AddHostedService(sp => sp.GetRequiredService<IAddonTalkProvider>());
         collection.AddHostedService(sp => sp.GetRequiredService<IGameInteropService>());
         collection.AddHostedService(sp => sp.GetRequiredService<IChatMessageProvider>());

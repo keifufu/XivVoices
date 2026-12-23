@@ -1,3 +1,4 @@
+using Dalamud.Interface;
 using Dalamud.Interface.ImGuiNotification;
 
 namespace XivVoices.Services;
@@ -8,7 +9,7 @@ public class ClientStateService(
   ILogger _logger,
   IClientState _clientState,
   IDataService _dataService,
-  Configuration _configuration) : IClientStateService
+  Configuration _configuration, IDalamudPluginInterface _pluginInterface) : IClientStateService
 {
   public Task StartAsync(CancellationToken cancellationToken)
   {
@@ -49,7 +50,16 @@ public class ClientStateService(
     if (_dataService.IsOutdated)
     {
       _logger.Chat(pre: "Plugin is outdated. Reports will not be processed.", preColor: 25);
-      _logger.DalamudToast(NotificationType.Warning, "Plugin is outdated", "Reports will not be processed.", 15);
+      _logger.DalamudToast(
+        NotificationType.Warning,
+        "Plugin is outdated",
+        "Please update the plugin via dalamud.",
+        durationSeconds: 15,
+        actionText: "Open Plugin Installer",
+        action: () =>
+        {
+          _pluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, _pluginInterface.InternalName);
+        });
     }
   }
 }
